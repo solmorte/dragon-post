@@ -1,5 +1,8 @@
+@import "header.css";
+
 :root {
-    --eu-accent: light-dark(#3e3bc4, #3230c0);
+    --eu-accent: #0064b1;
+    --eu-surface: color-mix(in oklch, var(--eu-bg) 90%, var(--eu-text));
 }
 
 body {
@@ -9,50 +12,6 @@ body {
 .spacer {
     height: 100%;
     width: 100%;
-}
-
-header {
-    .banner {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        justify-content: center;
-
-        h1, span {
-            font-family: sans;
-            text-align: center;
-        }
-    }
-
-    nav {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        padding: var(--eu-space-5) var(--eu-space-6);
-        border-bottom: 1px solid var(--eu-separation);
-        display: flex;
-        align-items: center;
-        gap: var(--eu-space-4);
-        background: color-mix(in oklch, var(--eu-accent) 60%, var(--eu-bg));
-        color: light-dark(var(--eu-bg), var(--eu-text));
-
-        b {
-            font-size: var(--eu-text-lg);
-            white-space: nowrap;
-        }
-
-        eu-button {
-            color: inherit;
-            --eu-btn-color: currentColor;
-        }
-
-        eu-input {
-            width: 200px;
-            flex-shrink: 0;
-            color: inherit;
-            --eu-input-border-color: currentColor;
-        }
-    }
 }
 
 main {
@@ -73,6 +32,7 @@ main {
             margin-bottom: var(--eu-space-4);
             cursor: pointer;
             transition: transform var(--eu-transition) ease;
+            --eu-card-bg: var(--eu-surface);
 
             &:hover {
                 transform: scale(1.05);
@@ -85,3 +45,4 @@ main {
         }
     }
 }
+
