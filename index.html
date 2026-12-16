@@ -3,9 +3,9 @@
     <head>
         <title>Dragon Post</title>
 
-        <link rel="stylesheet" href="https://ether.solmorte.dev/cdn/ui/ether.min.css">
-        <link rel="stylesheet" href="https://ether.solmorte.dev/cdn/icons/ether-icons.min.css">
-        <script type="module" src="https://etherui.surge.sh/cdn/ui/ether.min.js"></script>
+        <link rel="stylesheet" href="/assets/ether/ui/ether.min.css">
+        <link rel="stylesheet" href="/assets/ether/icons/ether-icons.min.css">
+        <script type="module" src="/assets/ether/ui/ether.min.js"></script>
 
         <link rel="stylesheet" href="/styles/main.css">
     </head>
@@ -13,14 +13,15 @@
         <header>
             <div class="banner">
                 <div>
-                    <eu-button type="subtle" icon><eu-icon>menu-hamburger</eu-icon></eu-button>
-                    <eu-button type="subtle" icon><eu-icon>search</eu-icon></eu-button>
+                    <eu-button type="subtle" icon id="sideMenuBtn" title="Open the side menu" aria-label="Open the side menu"><eu-icon>menu-hamburger</eu-icon></eu-button>
+                    <eu-button type="subtle" icon id="searchBtn" title="Search articles" aria-label="Search articles"><eu-icon>magnifying-glass</eu-icon></eu-button>
                 </div>
                 <div>
                     <h1 class="banner-title">Dragon Post</h1>
                     <span class="banner-subtitle">The Student Newspaper at DC International School</span>
                 </div>
                 <div>
+                    <eu-button type="subtle" icon id="instagramButton" title="Open our Instagram page" aria-label="Open our Instagram"><eu-icon>brand-instagram</eu-icon></eu-button>
                     <eu-segmented-control id="themeControl" value="light">
                         <button value="light"><eu-icon>sun</eu-icon></button>
                         <button value="dark"><eu-icon>moon</eu-icon></button>
@@ -42,7 +43,64 @@
         </nav>
 
         <main>
-            
+            <section id="latest">
+                <div>
+                    <small>Latest Issue</small>
+                    <h1>Issue #2026-12</h1>
+                    <p>
+                        Read our latest issue for December 2026! From [short summary] to [other short summary], this one is full of [appealing attribute].
+                    </p>
+                    <eu-button type="secondary">Read it <eu-icon>export</eu-icon></eu-button>
+                </div>
+                <eu-divider orientation="vertical"></eu-divider>
+                <div>
+                    <img src="latest.webp">
+                    <p>Image caption</p>
+                </div>
+            </section>
+            <eu-divider></eu-divider>
+            <section id="archive">
+                <small>Issues Archive</small>
+                <div id="archive-carousel">
+                    <eu-card onclick="goToIssue(2026, 11)">
+                        <h2>Issue #2026-11</h2>
+                        <p>Issue summary summary more summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 10)">
+                        <h2>Issue #2026-10</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 9)">
+                        <h2>Issue #2026-9</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 8)">
+                        <h2>Issue #2026-8</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 7)">
+                        <h2>Issue #2026-7</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 6)">
+                        <h2>Issue #2026-6</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 5)">
+                        <h2>Issue #2026-5</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <eu-card onclick="goToIssue(2026, 4)">
+                        <h2>Issue #2026-4</h2>
+                        <p>Issue summary</p>
+                    </eu-card>
+                    <div class="carousel-view-more-container">
+                        <span>&nbsp;</span>
+                        <eu-button type="subtle" icon><eu-icon>chevron-right</eu-icon></eu-button>
+                        <span>View more</span>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <script src="/scripts/theme.js"></script>

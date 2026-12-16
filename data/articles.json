@@ -1,0 +1,21 @@
+{
+    "articles": {
+        "article-slug": {
+            "title": "The Article Title",
+            "published": ["MM", "DD", "YYYY"],
+            "excerpt": "A short summary or excerpt from the article.",
+            "source": "path-to-file.md"
+        }
+    },
+    "issues": {
+        "YYYY-#": {
+            "title": "The Issue Title",
+            "published": ["MM", "DD", "YYYY"],
+            "summary": "A short summary of the issue's content or the articles contained within it.",
+            "articles": [
+                "article-slug-0",
+                "article-slug-1"
+            ]
+        }
+    }
+}

@@ -19,7 +19,14 @@ header {
             @media (width <= 560px) {font-size: 2em;}
         }
 
-        @media (width <= 670px) {.banner-subtitle, #themeControl {display: none;}}
+        @media (width <= 900px) {
+            #searchBtn, #instagramButton {display: none;}
+        }
+
+        @media (width <= 670px) {
+            .banner-subtitle, #themeControl, #searchBtn {display: none;}
+            nav {height: 1px;}
+        }
 
         >div {
             display: flex;
