@@ -54,7 +54,7 @@ nav {
     position: sticky;
     top: 0;
     width: 100%;
-    padding: var(--eu-space-2) var(--eu-space-6);
+    padding: var(--eu-space-2) 0;
     border-bottom: 1px solid var(--eu-separation);
     display: flex;
     align-items: center;
@@ -68,6 +68,10 @@ nav {
         flex-wrap: wrap;
         gap: var(--eu-space-4);
         max-height: 34px;
+        max-width: 1200px;
+        padding: 0 var(--eu-space-6);
+        width: 100%;
+        margin: 0 auto;
         overflow: hidden;
         row-gap: 20px;
         position: relative;
