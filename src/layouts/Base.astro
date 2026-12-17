@@ -1,23 +1,28 @@
+---
+import "../styles/main.css";
+
+interface Props {
+	title?: string;
+}
+
+const { title = "Dragon Post" } = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="stylesheet" href="/assets/ether/ui/ether.min.css">
-        <link rel="stylesheet" href="/assets/ether/icons/ether-icons.min.css">
-        <script type="module" src="/assets/ether/ui/ether.min.js"></script>
+		<link rel="stylesheet" href="/ether/ui/ether.min.css" />
+		<link rel="stylesheet" href="/ether/icons/ether-icons.min.css" />
 		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<script type="module" src="/ether/ui/ether.min.js"></script>
 	</head>
 	<body>
 		<slot />
+		<script>
+			import "../scripts/theme.js";
+		</script>
 	</body>
 </html>
-
-<style>
-    body {
-        font-family: sans-serif;
-        --eu-accent: #0064b1;
-        --eu-primary: var(--eu-accent);
-        --eu-secondary: var(--eu-accent);
-    }
-</style>

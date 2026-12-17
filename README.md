@@ -1,19 +1,50 @@
-# Dragon Post - Digital Upload Website
+# Dragon Post
 
-The official website for the Dragon Post student newsletter, will feature regular articles, opinion and news columns, and archival access to past issues.
+The website for the Dragon Post student newspaper at DC International School. The site is built with Astro and is intended to publish articles, issues, and section pages as static HTML.
 
-Live demo: https://dragonpost.surge.sh
-    
+Live demo: <https://dragonpost.surge.sh>
 
-## Planned Features
+## Get started
 
-- **Front page:** most recent issue featured, archive carousel, announcements, and popular stories
-- **Dedicated section pages:** e.g., News, Sports, Opinion etc.
-- **Admin editing panel:** Tabs to upload content, deleted articles, edit articles, manage images and storage and accounts, maybe with permissions system
+Requires Node.js `>=22.23.4`.
 
-## Tech Stack
+```sh
+npm install
+npm run dev
+```
 
-- **Frontend:** Vanilla HTML/CSS/JS, Astro
-- **Content Management:** Firebase Auth (logging in, permissions), Cloudflare actions (for building site after staging publishes or edits)
-- **Media Storage:** Option in admin pages to either embed an image/video via a link or upload one to Firebase (likely limited to images for cost reasons, videos can be uploaded to youtube)
-- **Hosting:** Cloudflare
+Astro prints the local development URL (usually `http://localhost:4321`). To make and preview a production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+The static site is generated in `dist/`.
+
+## Project layout
+
+```text
+public/                  Files copied to the site unchanged (icons, fonts)
+src/
+  components/             Reusable page sections
+  content/articles/       Markdown articles (add article files here)
+  data/content.json       Structured issue/article metadata
+  layouts/                Shared HTML page layouts
+  pages/                  Routes; file paths become URLs
+  scripts/                Browser-side JavaScript
+  styles/                 Global stylesheets
+```
+
+Astro builds routes from `src/pages/`; the root `index.html` is not an entry point. Keep pages, layouts, components, styles, scripts, and content under `src/`. Public files are served from the site root: for example, `public/ether/ui/ether.min.css` is `/ether/ui/ether.min.css`.
+
+For a step-by-step guide to generating one static page per article from JSON or Markdown, see [astroREADME.md](./astroREADME.md).
+
+## Planned direction
+
+- Homepage featuring the latest issue, archive, announcements, and popular stories
+- Dedicated News, Sports, Opinion, and other section pages
+- An editing workflow for drafting and publishing articles and issues
+- Static hosting, with a future publishing workflow that rebuilds after approved content changes
+
+The sample issue and article metadata in `src/data/content.json` is a schema sketch; replace its placeholder values before using it as production content.

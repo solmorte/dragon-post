@@ -1,10 +1,71 @@
 ---
 import Base from "../layouts/Base.astro";
-import Banner from "../components/Banner.astro"
+import Banner from "../components/Banner.astro";
 import Nav from "../components/Nav.astro";
 ---
 
-<Base>
-    <Banner />
-    <Nav />
+<Base title="Dragon Post">
+	<Banner />
+	<Nav />
+	<main>
+		<section id="latest">
+			<div>
+				<small>Latest Issue</small>
+				<h1>Issue #2026-12</h1>
+				<p>
+					Read our latest issue for December 2026! From [short summary] to [other short summary],
+					this one is full of [appealing attribute].
+				</p>
+				<eu-button type="secondary">Read it <eu-icon>export</eu-icon></eu-button>
+			</div>
+			<eu-divider orientation="vertical"></eu-divider>
+			<div>
+				<div id="latestImg"></div>
+				<p>I don't even know bruh</p>
+			</div>
+		</section>
+		<eu-divider></eu-divider>
+		<section id="archive">
+			<small>Issues Archive</small>
+			<div id="archive-carousel">
+				<eu-card>
+					<h2>Issue #2026-11</h2>
+					<p>Issue summary summary more summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-10</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-9</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-8</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-7</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-6</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-5</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<eu-card>
+					<h2>Issue #2026-4</h2>
+					<p>Issue summary</p>
+				</eu-card>
+				<div class="carousel-view-more-container">
+					<span>&nbsp;</span>
+					<eu-button type="subtle" icon><eu-icon>chevron-right</eu-icon></eu-button>
+					<span>View more</span>
+				</div>
+			</div>
+		</section>
+	</main>
 </Base>

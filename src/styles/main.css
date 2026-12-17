@@ -1,4 +1,4 @@
-@import "header.css";
+@import "./header.css";
 
 body {
     font-family: sans-serif;
@@ -22,7 +22,6 @@ main {
 
     >eu-divider {
         margin: calc(-1 * var(--eu-space-6)) auto;
-        
     }
 }
 
