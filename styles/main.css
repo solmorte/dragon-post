@@ -1,14 +1,10 @@
 @import "header.css";
 
-:root {
+body {
+    font-family: sans-serif;
     --eu-accent: #0064b1;
     --eu-primary: var(--eu-accent);
     --eu-secondary: var(--eu-accent);
-    --eu-surface: color-mix(in oklch, var(--eu-bg) 90%, var(--eu-text));
-}
-
-body {
-    font-family: sans-serif;
 }
 
 .spacer {
@@ -50,7 +46,7 @@ small {
         height: 180px;
         background-position: center;
         background-size: cover;
-        background-image: url("https://i.pinimg.com/236x/d9/95/9d/d9959d4d5762c6f62e691873b8150264.jpg");
+        background-image: url("https://media.tenor.com/x8v1oNUOmg4AAAAM/rickroll-roll.gif");
     }
 }
 
@@ -66,7 +62,7 @@ small {
         height: 200px;
 
         eu-card {
-            --eu-card-width: 200px;
+            width: 200px;
             display: flex;
             flex-shrink: 0;
             height: 100%;
@@ -86,4 +82,8 @@ small {
             }
         }
     }
+}
+
+i.ti {
+    font-size: 1.3em;
 }
