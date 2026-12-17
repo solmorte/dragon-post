@@ -1,0 +1,54 @@
+<nav id="container">
+    <div class="buttons">
+        <eu-button type="subtle">Home</eu-button>
+        <eu-button type="subtle">Issues</eu-button>
+        <eu-button type="subtle">Opinion</eu-button>
+        <eu-button type="subtle">Sports</eu-button>
+        <eu-button type="subtle">All Articles</eu-button>
+        <eu-button type="subtle">About</eu-button>
+        <eu-button type="subtle">Contact</eu-button>
+    </div>
+</nav>
+
+<style>
+    nav {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        padding: var(--eu-space-2) 0;
+        border-bottom: 1px solid var(--eu-separation);
+        display: flex;
+        align-items: center;
+        gap: var(--eu-space-4);
+        background: var(--eu-accent);
+        color: light-dark(var(--eu-bg), var(--eu-text));
+        justify-content: space-between;
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--eu-space-4);
+            max-height: 34px;
+            max-width: 1200px;
+            padding: 0 var(--eu-space-6);
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            row-gap: 20px;
+            position: relative;
+            container-type: scroll-state;
+
+            eu-button {
+                color: inherit;
+                --eu-btn-color: currentColor;
+            }
+        }
+
+        eu-input {
+            width: 200px;
+            flex-shrink: 0;
+            color: inherit;
+            --eu-input-border-color: currentColor;
+        }
+    }
+</style>

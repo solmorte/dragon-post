@@ -1,0 +1,86 @@
+<header>
+    <div class="banner">
+        <div>
+            <eu-button type="subtle" icon id="sideMenuBtn" title="Open the side menu" aria-label="Open the side menu"><eu-icon>menu-hamburger</eu-icon></eu-button>
+            <eu-button type="subtle" icon id="searchBtn" title="Search articles" aria-label="Search articles"><eu-icon>magnifying-glass</eu-icon></eu-button>
+        </div>
+        <div>
+            <h1 class="banner-title">Dragon Post</h1>
+            <span class="banner-subtitle">The Student Newspaper at DC International School</span>
+        </div>
+        <div>
+            <eu-button type="subtle" icon id="instagramButton" title="Open our Instagram page" aria-label="Open our Instagram"><i class="ti ti-brand-instagram"></i></eu-button>
+            <eu-segmented-control id="themeControl" value="light">
+                <button value="light"><eu-icon>sun</eu-icon></button>
+                <button value="dark"><eu-icon>moon</eu-icon></button>
+            </eu-segmented-control>
+        </div>
+    </div>
+</header>
+
+<script>
+    const themeControl = document.getElementById("themeControl");
+
+    themeControl?.addEventListener("eu-change", (e) => {
+        document.documentElement.dataset.theme = e.detail.value;
+        localStorage.setItem("theme", e.detail.value);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        themeControl.value = localStorage.getItem("theme");
+    });
+</script>
+
+<style>
+    header {
+        .banner {
+            display: flex;
+            margin: 0 auto;
+            columns: 200px;
+            max-width: 1400px;
+            padding: var(--eu-space-6);
+
+            .banner-title, .banner-subtitle {
+                font-family: 'Courier New', Courier, monospace;
+                margin: 0;
+                white-space: nowrap;
+            }
+
+            .banner-title {
+                font-size: 4em;
+
+                @media (width <= 900px) {font-size: 3em;}
+                @media (width <= 560px) {font-size: 2em;}
+            }
+
+            @media (width <= 900px) {
+                #searchBtn, #instagramButton {display: none;}
+            }
+
+            @media (width <= 670px) {
+                .banner-subtitle, #themeControl, #searchBtn {display: none;}
+                nav {height: 1px;}
+            }
+
+            >div {
+                display: flex;
+                flex: 1 1 auto;
+                align-items: center;
+                gap: var(--eu-space-4);
+
+                &:first-child {
+                    justify-content: start;
+                }
+
+                &:has(.banner-title) {
+                    flex-direction: column;
+                    justify-content: center;
+                }
+
+                &:last-child {
+                    justify-content: end;
+                }
+            }
+        }
+    }
+</style>

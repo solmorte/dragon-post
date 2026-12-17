@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="stylesheet" href="/assets/ether/ui/ether.min.css">
+        <link rel="stylesheet" href="/assets/ether/icons/ether-icons.min.css">
+        <script type="module" src="/assets/ether/ui/ether.min.js"></script>
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style>
+    body {
+        font-family: sans-serif;
+        --eu-accent: #0064b1;
+        --eu-primary: var(--eu-accent);
+        --eu-secondary: var(--eu-accent);
+    }
+</style>
