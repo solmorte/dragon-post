@@ -5,6 +5,7 @@ body {
     --eu-accent: #0064b1;
     --eu-primary: var(--eu-accent);
     --eu-secondary: var(--eu-accent);
+    --page-width: 1200px;
 }
 
 .spacer {
@@ -13,7 +14,7 @@ body {
 }
 
 main {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: var(--eu-space-8) var(--eu-space-6);
     display: flex;
