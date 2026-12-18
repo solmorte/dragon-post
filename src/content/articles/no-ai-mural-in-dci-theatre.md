@@ -1,5 +1,5 @@
 ---
-issue: "2026.12"
+issue: "21"
 slug: "no-ai-mural-in-dci-theatre"
 title: "\"NO AI\" Mural in DCI Theatre"
 subtitle: ""

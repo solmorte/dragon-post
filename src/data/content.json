@@ -16,18 +16,5 @@
       ],
       "coverImage": "path-to-image.webp"
     }
-  },
-  "articles": {
-    "no-ai-mural-in-dc-theatre": {
-      "issue": "2026.12",
-      "slug": "the-article-slug",
-      "title": "\"NO AI\" Mural in DCI Theatre",
-      "subtitle": "",
-      "authors": ["Madeline Karrer", "Abe Rodberg"],
-      "category": "News",
-      "source": "no-ai-mural-in-dc-theatre.md",
-      "published": true,
-      "publishDate": "1797549420"
-    }
   }
 }
