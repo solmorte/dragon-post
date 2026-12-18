@@ -14,6 +14,9 @@ publishDate: "2026-12-16"
 
 Students walked into the theatre last month to find a mural reading “NO AI” on the left side of the stage. Instead of the usual paint, though, it was made up of posters found around the DCI building— specifically, ones made using artificial intelligence. Among them were advertisements for sports, clubs, and upcoming events.
 
+![The mural in the school theatre](./images/mural.png)
+<small>The mural in the school theatre</small>
+
 “I was just frustrated, and a couple of my friends and I just were tired of it,” said Axl Moonsammy-Gray, one of the seniors who made the mural. “It's stupid to keep having the posters up, and I know I wasn't the only one taking them down.”
 
 Some teachers insist that AI in school settings— in this case poster making— is acceptable because it doesn’t require kids' faces to be used, which makes it a safer way to advertise while maintaining student privacy. 

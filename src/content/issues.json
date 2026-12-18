@@ -1,0 +1,19 @@
+{
+  "issues": {
+    "0.21": {
+      "title": "December Edition 2026",
+      "volume": "2026",
+      "issueNumber": "0.21",
+      "published": true,
+      "publishDate": "2026-12-16",
+      "summary": "A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["no-ai-mural-in-dci-theatre", "\"NO AI\" Mural in Theatre"], 
+        ["how-ai-is-reshaping-daily-life-at-dci", "AI Use at DCI"],
+        ["interview-with-new-principal-vivas", "Interview With New Principal"],
+        ["are-flock-cameras-really-making-dc-safer", "Flock Cameras in D.C."],
+        ["what-is-your-spotify-going-to-look-like-2026", "Spotify Wrapped"]
+      ]
+    }
+  }
+}

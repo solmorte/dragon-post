@@ -31,7 +31,8 @@ small {
     text-transform: uppercase;
 }
 
-a {
+/* anything not regular-ish text */
+a:has(*:not(span, i, b, strong, em, small, code)) {
     text-decoration: none;
     color: inherit;
 }
@@ -51,7 +52,7 @@ a {
         height: 180px;
         background-position: center;
         background-size: cover;
-        background-image: url("https://media.tenor.com/x8v1oNUOmg4AAAAM/rickroll-roll.gif");
+        background-image: url("../content/articles/no-ai-mural-in-dci-theatre/images/mural.png");
     }
 }
 

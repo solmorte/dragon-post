@@ -1,0 +1,40 @@
+---
+import Base from "@/layouts/Base.astro";
+import Banner from "@/components/Banner.astro";
+import Nav from "@/components/Nav.astro";
+
+import issues from "@/content/issues.json";
+
+export async function getStaticPaths() {
+    return Object.entries(issues.issues)
+        .filter(([, issue]) => issue.published)
+        .map(([id, issue]) => ({
+            params: { id },
+            props: { issue }
+        }));
+}
+
+const { issue } = Astro.props;
+---
+
+<Base title={`${issue.title} | Dragon Post`}>
+    <Banner/>
+    <Nav/>
+
+    <main>
+        <article>
+            <h1>{issue.title}</h1>
+            <p>{issue.summary}</p>
+            <eu-divider style="--eu-dv-length: 90%"></eu-divider>
+            <ul>
+                {issue.articles.map((data) => (
+                    <li><a href={`/articles/${data[0]}/`}>{data[1]}</a></li>
+                ))}
+            </ul>
+        </article>
+    </main>
+</Base>
+
+<style>
+    
+</style>

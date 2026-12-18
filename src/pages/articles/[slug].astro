@@ -26,43 +26,65 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 
-<Base title={`${article.data.title} - Dragon Post`}>
+<Base title={`${article.data.title} | Dragon Post`}>
     <Banner/>
     <Nav/>
 
     <main>
         <article>
-        <small>{article.data.category}</small>
-        <h1>{article.data.title}</h1>
-        <p>{article.data.subtitle}</p>
-        <p>By {article.data.authors.join(", ")}</p>
-        <eu-divider style="--eu-dv-length: 90%"></eu-divider>
-        <div class="maincontent">
-            <div>
-                <Content />
+            <small>{article.data.category}</small>
+            <h1>{article.data.title}</h1>
+            <p class="subtitle">{article.data.subtitle}</p>
+            <p>By {article.data.authors.join(", ")}</p>
+            <eu-divider style="--eu-dv-length: 100%"></eu-divider>
+            <div class="maincontent">
+                <div class="article-body">
+                    <Content />
+                </div>
+                <section id="related">
+                    <p><small>related</small></p>
+                    {articles
+                        .filter((entry) => entry.data.slug !== article.data.slug)
+                        .map((relatedArticle) => (
+                            <a href={`/articles/${relatedArticle.data.slug}/`}><eu-card>
+                                <b>{relatedArticle.data.title}</b>
+                                
+                            </eu-card></a>
+                        ))
+                    }
+                </section>
             </div>
-            <section id="related">
-                <small>related</small>
-                {articles
-                    .filter((entry) => entry.data.slug !== article.data.slug)
-                    .map((relatedArticle) => (
-                        <a href={`/articles/${relatedArticle.data.slug}/`}><eu-card>
-                            <b>{relatedArticle.data.title}</b>
-
-                        </eu-card></a>
-                    ))
-                }
-            </section>
-        </div>
         </article>
     </main>
 </Base>
 
 <style>
     .maincontent {
-        columns: 900px;
+        columns: 100px;
         display: flex;
         gap: var(--eu-space-6);
+    }
+
+    .subtitle {
+        color: var(--eu-text-muted);
+    }
+
+    .article-body {
+        :global(img) {
+            max-height: 20rem;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        :global(small) {
+            display: block;
+            font-size: var(--eu-text-md);
+            color: var(--eu-text-muted);
+            text-transform: none;
+            width: 100%;
+            text-align: center;
+        }
     }
 
     #related {
