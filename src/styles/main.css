@@ -8,6 +8,15 @@ body {
     --page-width: 1200px;
 }
 
+eu-tooltip[popover] {
+    inset: 0 auto auto 0;
+    margin: 0;
+}
+
+eu-tooltip {
+    padding: var(--eu-space-2) var(--eu-space-3);
+}
+
 .spacer {
     height: 100%;
     width: 100%;
@@ -96,4 +105,8 @@ i.ti {
 
 button.iconbtn {
     aspect-ratio: 1/1;
+}
+
+eu-button[icon] i.ti {
+    font-size: 1em;
 }

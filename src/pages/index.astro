@@ -1,12 +1,10 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Banner from "@/components/Banner.astro";
-import Nav from "@/components/Nav.astro";
+import FullHeader from "@/components/FullHeader.astro";
 ---
 
 <Base title="The Dragon Post">
-	<Banner />
-	<Nav />
+	<FullHeader />
 	<main>
 		<section id="latest">
 			<div>
@@ -16,7 +14,7 @@ import Nav from "@/components/Nav.astro";
 					Read our latest issue for December 2026! From [short summary] to [other short summary],
 					this one is full of [appealing attribute].
 				</p>
-				<a href="/issues/0.21/" target="_blank"><eu-button type="secondary">Read it <i class="ti ti-external-link"></i></eu-button></a>
+				<a href="/issues/21/" target="_blank"><eu-button type="secondary">Read it <i class="ti ti-external-link"></i></eu-button></a>
 			</div>
 			<eu-divider orientation="vertical"></eu-divider>
 			<div>

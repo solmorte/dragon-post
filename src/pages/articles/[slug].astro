@@ -1,7 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Banner from "@/components/Banner.astro";
-import Nav from "@/components/Nav.astro";
+import FullHeader from "@/components/FullHeader.astro";
 
 import { getCollection, render } from "astro:content";
 
@@ -27,8 +26,7 @@ const { Content } = await render(article);
 ---
 
 <Base title={`${article.data.title} | Dragon Post`}>
-    <Banner/>
-    <Nav/>
+    <FullHeader />
 
     <main>
         <article>
@@ -36,6 +34,7 @@ const { Content } = await render(article);
             <h1>{article.data.title}</h1>
             <p class="subtitle">{article.data.subtitle}</p>
             <p>By {article.data.authors.join(", ")}</p>
+            <span class="subtle subtitle">From <a href=`/issues/${article.data.issue}/`>Issue {article.data.issue}</a></span>
             <eu-divider style="--eu-dv-length: 100%"></eu-divider>
             <div class="maincontent">
                 <div class="article-body">
@@ -67,6 +66,10 @@ const { Content } = await render(article);
 
     .subtitle {
         color: var(--eu-text-muted);
+    }
+
+    .subtle {
+        font-size: 0.9em;
     }
 
     .article-body {

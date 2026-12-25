@@ -13,15 +13,34 @@ const { title = "Dragon Post" } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="stylesheet" href="/ether/ui/ether.min.css" />
+		<link rel="stylesheet" href="https://ether.solmorte.dev/cdn/ui/ether.min.css" />
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<link rel="icon" href="https://pbs.twimg.com/profile_images/431948865843892224/EoZ--0Mi_400x400.png">
-		<script type="module" src="/ether/ui/ether.min.js"></script>
+		<script type="module" src="https://ether.solmorte.dev/cdn/ui/ether.min.js"></script>
 	</head>
 	<body>
 		<slot />
+		<eu-tooltip popover="manual"></eu-tooltip>
+		<script>
+			// fix ether's tooltip layering, can't be bothered to fix the library directly im disowning that mf
+			const tooltip = document.querySelector("eu-tooltip");
+			if (tooltip instanceof HTMLElement) {
+				const syncTooltipPopover = () => {
+					if (tooltip.hasAttribute("visible")) {
+						if (!tooltip.matches(":popover-open")) tooltip.showPopover();
+					} else if (tooltip.matches(":popover-open")) {
+						tooltip.hidePopover();
+					}
+				};
+
+				new MutationObserver(syncTooltipPopover).observe(tooltip, {
+					attributes: true,
+					attributeFilter: ["visible"],
+				});
+			}
+		</script>
 		<script>
 			import "../scripts/theme.js";
 		</script>

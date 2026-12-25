@@ -1,0 +1,35 @@
+---
+import Banner from "./Banner.astro";
+import Nav from "./Nav.astro";
+import NavDrawer from "./NavDrawer.astro";
+---
+
+<Banner />
+<Nav />
+<NavDrawer />
+
+<script>
+    const drawer = document.getElementById("nav-drawer");
+    const openBtn = document.getElementById("open-drawer");
+    const searchBtn = document.getElementById("searchBtn");
+    const closeBtn = document.getElementById("close-drawer");
+
+    if (drawer instanceof HTMLDialogElement) { // to satisfy red underline bad bad angry
+        const openDrawer = (focusSearch = false) => {
+            if (!drawer.open) drawer.showModal();
+            if (!focusSearch) {
+                drawer.querySelector("eu-input[type=search]")?.shadowRoot?.querySelector("input")?.blur();
+            }
+        };
+        openBtn?.addEventListener('click', () => openDrawer());
+        searchBtn?.addEventListener('click', () => openDrawer(true));
+        closeBtn?.addEventListener('click', () => drawer.close());
+        drawer.addEventListener('close', () => {
+            window.dispatchEvent(new CustomEvent('eu-tooltip-hide', { detail: { force: true } }));
+        });
+
+        drawer.addEventListener('click', (e) => {
+            if (e.target === drawer) drawer.close();
+        });
+    }
+</script>
