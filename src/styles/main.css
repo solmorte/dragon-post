@@ -110,3 +110,8 @@ button.iconbtn {
 eu-button[icon] i.ti {
     font-size: 1em;
 }
+
+eu-input[type="search"] eu-button {
+    padding: 0;
+    height: 100%;
+}

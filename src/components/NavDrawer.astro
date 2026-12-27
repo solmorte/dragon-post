@@ -27,9 +27,9 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
     <div class="drawer-inner">
         <header>
             <div class="searchandclose">
-                <eu-input type="search" placeholder="Search articles..." id="search-input">
-                    <eu-button type="subtle" icon id="clear-search" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
-                    <eu-button type="subtle" icon id="submit-search" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
+                <eu-input type="search" placeholder="Search articles" id="search-input">
+                    <eu-button type="subtle" icon id="clear-sidesearch" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
+                    <eu-button type="subtle" icon id="submit-sidesearch" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
                 </eu-input>
                 <eu-button type="subtle" id="close-drawer" icon tooltip="Close side nav"><i class="ti ti-arrow-bar-to-left"></i></eu-button>
             </div>
@@ -97,6 +97,8 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
     }
 
     eu-input[type="search"] {
+        width: 100%;
+        
         &::part(control)::-webkit-search-cancel-button {
             -webkit-appearance: none;
             appearance: none;
@@ -108,7 +110,7 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         }
     }
 
-    eu-input[type="search"][value=""] #clear-search {
+    eu-input[type="search"][value=""] #clear-sidesearch {
         display: none;
     }
 
@@ -175,8 +177,8 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         bodyText: string
     };
 
-    const clearBtn = document.getElementById("clear-search");
-    const submitBtn = document.getElementById("submit-search");
+    const clearBtn = document.getElementById("clear-sidesearch");
+    const submitBtn = document.getElementById("submit-sidesearch");
     const inputHost = document.getElementById("search-input");
     const regularLinks = document.getElementById("regular-links");
     const searchResults = document.getElementById("search-results");

@@ -29,18 +29,21 @@ const { Content } = await render(article);
     <FullHeader />
 
     <main>
-        <article>
-            <small>{article.data.category}</small>
-            <h1>{article.data.title}</h1>
+        <article data-pagefind-body>
+            <small data-pagefind-filter="category" data-pagefind-meta="category">{article.data.category}</small>
+            <h1 data-pagefind-meta="title">{article.data.title}</h1>
             <p class="subtitle">{article.data.subtitle}</p>
-            <p>By {article.data.authors.join(", ")}</p>
-            <span class="subtle subtitle">From <a href=`/issues/${article.data.issue}/`>Issue {article.data.issue}</a></span>
+            <p>By {article.data.authors.map((author) => (
+                <span data-pagefind-filter="author">{author}</span><span>{article.data.authors.indexOf(author)+1 < article.data.authors.length ? article.data.authors.indexOf(author)+1 == article.data.authors.length - 1 ? " and " : ", " : ""}</span>
+               ))}
+            </p>
+            <span class="subtle subtitle">From <a href=`/issues/${article.data.issue}/`>Issue <span data-pagefind-filter="issue" data-pagefind-meta="issue">{article.data.issue}</span></a></span>
             <eu-divider style="--eu-dv-length: 100%"></eu-divider>
             <div class="maincontent">
                 <div class="article-body">
                     <Content />
                 </div>
-                <section id="related">
+                <section id="related" data-pagefind-ignore>
                     <p><small>related</small></p>
                     {articles
                         .filter((entry) => entry.data.slug !== article.data.slug)

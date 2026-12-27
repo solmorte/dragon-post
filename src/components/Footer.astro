@@ -1,0 +1,45 @@
+---
+
+---
+
+<footer>
+    <section class="main">
+        <eu-segmented-control id="themeControlFooter" class="theme-control" value="light">
+            <button class="iconbtn" value="light"><i class="ti ti-sun"></i></button>
+            <button class="iconbtn" value="dark"><i class="ti ti-moon"></i></button>
+        </eu-segmented-control>
+    </section>
+    <section class="bottom">
+        Content &copy; 2026 their respective authors. Website code &copy; solmorte 2026.
+    </section>
+</footer>
+
+<style>
+    footer {
+        display: flex;
+        justify-content: flex-end;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main {
+        max-width: var(--page-width);
+        width: 100%;
+        padding: var(--eu-space-6);
+        border-top: 1px solid var(--eu-separation);
+    }
+
+    .bottom {
+        width: 100%;
+        background: var(--eu-surface);
+        padding: var(--eu-space-3) var(--eu-space-4);
+    }
+
+    .theme-control {
+        button {
+            padding: inherit 0;
+            aspect-ratio: auto;
+        }
+    }
+</style>

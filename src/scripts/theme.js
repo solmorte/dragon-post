@@ -1,14 +1,18 @@
-const themeControl = document.getElementById("themeControl");
+const themeControls = document.querySelectorAll("eu-segmented-control.theme-control");
+const savedTheme = localStorage.getItem("theme");
+const theme = savedTheme === "dark" ? "dark" : "light";
 
-if (themeControl) {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-        themeControl.value = savedTheme;
-        document.documentElement.dataset.theme = savedTheme;
-    }
+document.documentElement.dataset.theme = theme;
 
-    themeControl.addEventListener("eu-change", (e) => {
-        document.documentElement.dataset.theme = e.detail.value;
-        localStorage.setItem("theme", e.detail.value);
+themeControls.forEach((control) => {
+    control.setAttribute("value", theme);
+    control.addEventListener("eu-change", (event) => {
+        const selectedTheme = event.detail.value;
+        document.documentElement.dataset.theme = selectedTheme;
+        localStorage.setItem("theme", selectedTheme);
+
+        themeControls.forEach((otherControl) => {
+            otherControl.setAttribute("value", selectedTheme);
+        });
     });
-}
+});

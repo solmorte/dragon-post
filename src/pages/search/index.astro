@@ -1,0 +1,111 @@
+---
+import FullHeader from "@/components/FullHeader.astro";
+import Base from "@/layouts/Base.astro";
+---
+
+<Base>
+    <FullHeader />
+
+    <main>
+        <header>
+            <eu-input type="search">
+                <eu-button type="subtle" icon id="clear-search" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
+                <eu-button type="subtle" icon id="submit-search" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
+            </eu-input>
+        </header>
+        <div id="results">
+
+        </div>
+    </main>
+</Base>
+
+<style>
+    header {
+        display: flex;
+        justify-content: center;
+
+        eu-input {
+            flex-shrink: 0;
+            max-width: 800px;
+            width: 100%;
+        }
+    }
+
+    #results {
+        display: flex;
+        flex-direction: column;
+        gap: var(--eu-space-6);
+
+        eu-card {
+
+        }
+    }
+
+    eu-input[type="search"] {
+        
+        &::part(control)::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    
+        &[value=""] #clear-search {
+            display: none;
+        }
+    }
+</style>
+
+<script is:inline>
+    function formatExcerpt(excerpt) {
+        if (!excerpt) return;
+        const clean = excerpt.trim();
+        const plainText = clean.replace(/<[^>]*>/g, "").trim();
+        const startsMidSentence = /^[a-z]/.test(plainText);
+        const prefix = startsMidSentence ? "..." : "";
+        const endsCleanly = /[.!?...]$/.test(plainText);
+        const suffix = endsCleanly ? "" : "...";
+        return `${prefix}${clean}${suffix}`;
+    }
+
+    async function renderSearch(query) {
+        if (query == null) {return}
+        // @ts-ignore
+        const pagefind = await import ("/pagefind/pagefind.js");
+        const facets = await pagefind.filters();
+
+        const found = await pagefind.search(query, {
+            filters: {}
+        });
+
+        const strictResults = found.results.filter((r) => r.score > 0.5);
+        const results = await Promise.all(strictResults.slice(0, 20).map((r) => r.data()));
+
+        console.log(results);
+
+        const resultsContainer = document.getElementById("results");
+
+        results.forEach((r) => {
+            const resultElement = document.createElement("eu-card");
+            resultElement.innerHTML = `
+                <strong>${r.meta.title}</strong>
+                <span>${formatExcerpt(r.excerpt)}</span>
+            `;
+
+            resultsContainer.append(resultElement);
+        });
+    }
+
+    window.addEventListener("load", (e) => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get("q");
+        console.log(query);
+        renderSearch(query);
+    });
+
+    const clearButton = document.getElementById("clear-search");
+    const submitButton = document.getElementById("submit-search");
+    
+    [clearButton, submitButton].forEach(b=>b.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+    }));
+    
+</script>
