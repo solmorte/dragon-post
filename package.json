@@ -10,7 +10,8 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "buildpf": "pagefind --site dist --output-path public/pagefind"
+    "buildpf": "pagefind --site dist --output-path public/pagefind",
+    "deploy": "npm run build && surge ./dist dragonpost.surge.sh"
   },
   "dependencies": {
     "astro": "^7.5.2"

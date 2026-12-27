@@ -8,13 +8,13 @@ import Base from "@/layouts/Base.astro";
 
     <main>
         <header>
-            <eu-input type="search" id="search-input">
+            <eu-input type="search" id="search-input" placeholder="Search">
                 <eu-button type="subtle" icon id="clear-search" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
                 <eu-button type="subtle" icon id="submit-search" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
             </eu-input>
         </header>
         <div id="results">
-
+            <span>Enter a search query...</span>
         </div>
     </main>
 </Base>
@@ -36,8 +36,24 @@ import Base from "@/layouts/Base.astro";
         flex-direction: column;
         gap: var(--eu-space-6);
 
-        eu-card {
+        :global(>span) {
+            width: 100%;
+            font-size: var(--eu-text-md);
+            color: var(--eu-text-muted);
+            text-align: center;
+        }
+    }
 
+    :global(.result) {
+        cursor: pointer;
+        transition: background var(--eu-transition) ease;
+
+        &:hover {
+            --eu-card-bg: light-dark(var(--eu-gray-200), var(--eu-gray-700));
+
+            strong {
+                text-decoration: underline;
+            }
         }
     }
 
@@ -66,14 +82,43 @@ import Base from "@/layouts/Base.astro";
         return `${prefix}${clean}${suffix}`;
     }
 
+    const clearButton = document.getElementById("clear-search");
+    const submitButton = document.getElementById("submit-search");
+    const searchInput = document.getElementById("search-input");
+
+    const getInternalInput = () => {
+        if (!(searchInput instanceof HTMLElement)) {
+            throw new Error("Article search input is unavailable.");
+        }
+
+        const internalInput = searchInput.shadowRoot?.querySelector("input");
+        if (!(internalInput instanceof HTMLInputElement)) {
+            throw new Error("Article search input is unavailable.");
+        }
+        return internalInput;
+    };
+
     async function renderSearch() {
         const urlParams = new URLSearchParams(window.location.search);
-        const query = urlParams.get("q");
+        const query = (urlParams.get("q") || "").trim();
 
-        if (query == null) {return}
+        if (!loaded) {
+            getInternalInput().value = query;
+        }
+        
+        const resultsContainer = document.getElementById("results");
+        if (!(resultsContainer instanceof HTMLElement)) {
+            throw new Error("Search results container is unavailable.");
+        }
+
+        if (!query) {
+            const message = document.createElement("span");
+            message.textContent = "Enter a search query...";
+            resultsContainer.replaceChildren(message);
+            return;
+        }
         // @ts-ignore
         const pagefind = await import ("/pagefind/pagefind.js");
-        const facets = await pagefind.filters();
 
         const found = await pagefind.search(query, {
             filters: {}
@@ -84,28 +129,35 @@ import Base from "@/layouts/Base.astro";
 
         console.log(results);
 
-        const resultsContainer = document.getElementById("results");
+        if (results.length < 1) {
+            const message = document.createElement("span");
+            message.textContent = "No results.";
+            resultsContainer.replaceChildren(message);
+            return;
+        }
 
         resultsContainer.innerHTML = "";
 
         results.forEach((r) => {
-            const resultElement = document.createElement("eu-card");
+            const resultElement = document.createElement("a");
+            resultElement.href = r.url;
             resultElement.innerHTML = `
-                <strong>${r.meta.title}</strong>
-                <span>${formatExcerpt(r.excerpt)}</span>
+                <eu-card class="result">
+                    <strong>${r.meta.title}</strong><br>
+                    <span>${formatExcerpt(r.excerpt)}</span>
+                </eu-card>
             `;
 
             resultsContainer.append(resultElement);
         });
     }
+    
 
+    var loaded = false;
     window.addEventListener("load", (e) => {
         renderSearch();
+        loaded = true;
     });
-
-    const clearButton = document.getElementById("clear-search");
-    const submitButton = document.getElementById("submit-search");
-    const searchInput = document.getElementById("search-input");
     
     [clearButton, submitButton].forEach(b=>b.addEventListener("mousedown", (e) => {
         e.preventDefault();
@@ -113,11 +165,15 @@ import Base from "@/layouts/Base.astro";
 
     clearButton.addEventListener("click", (e) => {
         e.stopPropagation();
-        const internalInput = searchInput.shadowRoot?.querySelector("input");
-        if (!(internalInput instanceof HTMLInputElement)) {
-            throw new Error("Article search input is unavailable.");
-        }
+        const internalInput = getInternalInput();
         internalInput.value = "";
+        internalInput.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+
+        const url = new URL(window.location.href);
+        url.searchParams.delete("q");
+        window.history.replaceState({}, "", url);
+        renderSearch();
+        internalInput.focus();
     });
 
     submitButton.addEventListener("click", () => {
@@ -132,7 +188,7 @@ import Base from "@/layouts/Base.astro";
 
     function runSearch() {
         const url = new URL(window.location.href);
-        url.searchParams.set('q', searchInput.value);
+        url.searchParams.set("q", getInternalInput().value.trim());
         window.history.pushState({}, '', url);
 
         renderSearch();

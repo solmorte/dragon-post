@@ -121,21 +121,12 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
 </style>
 
 <script>
-    type SearchArticle = {
-        slug: string,
-        title: string,
-        subtitle: string,
-        category: string,
-        authors: string,
-        metaText: string,
-        bodyText: string
-    };
-
     const clearBtn = document.getElementById("clear-sidesearch");
     const submitBtn = document.getElementById("submit-sidesearch");
     const inputHost = document.getElementById("sidesearch-input");
 
     const goSearch = () => {
+        // @ts-ignore
         window.location.href = `/search/?q=${inputHost?.value}`;
     };
 
@@ -145,7 +136,7 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         }
     });
 
-    submitBtn?.addEventListener("click", runSearch);
+    submitBtn?.addEventListener("click", goSearch);
 
     [clearBtn, submitBtn].forEach(e => e?.addEventListener("mousedown", (e) => { // stop blur
         e.preventDefault();

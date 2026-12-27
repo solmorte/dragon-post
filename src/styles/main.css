@@ -6,6 +6,9 @@ body {
     --eu-primary: var(--eu-accent);
     --eu-secondary: var(--eu-accent);
     --page-width: 1200px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 eu-tooltip[popover] {
@@ -29,6 +32,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: var(--eu-space-8);
+    flex: 1;
 
     >eu-divider {
         margin: calc(-1 * var(--eu-space-6)) auto;
