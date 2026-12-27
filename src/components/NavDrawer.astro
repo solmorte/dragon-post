@@ -27,7 +27,7 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
     <div class="drawer-inner">
         <header>
             <div class="searchandclose">
-                <eu-input type="search" placeholder="Search articles" id="search-input">
+                <eu-input type="search" placeholder="Search articles" id="sidesearch-input">
                     <eu-button type="subtle" icon id="clear-sidesearch" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
                     <eu-button type="subtle" icon id="submit-sidesearch" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
                 </eu-input>
@@ -35,18 +35,12 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
             </div>
         </header>
         <section id="mainshi">
-            <section id="regular-links">
-                <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-home"></i> &nbsp; Home</eu-button></a>
-                <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-history-toggle"></i> &nbsp; Latest</eu-button></a>
-                <a href="/news/"><eu-button type="subtle" align="start"><i class="ti ti-news"></i> &nbsp; News</eu-button></a>
-                <a href="/opinion/"><eu-button type="subtle" align="start"><i class="ti ti-bubble-text"></i> &nbsp; Opinions</eu-button></a>
-                <a href="/sports/"><eu-button type="subtle" align="start"><i class="ti ti-ball-volleyball"></i> &nbsp; Sports</eu-button></a>
-                <a href="/archive/"><eu-button type="subtle" align="start"><i class="ti ti-history"></i> &nbsp; Archive</eu-button></a>
-            </section>
-            <section id="search-results" data-search-index={JSON.stringify(searchIndex)} hidden aria-live="polite">
-                <div id="search-result-list"></div>
-                <p id="no-search-results" hidden>No articles found.</p>
-            </section>
+            <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-home"></i> &nbsp; Home</eu-button></a>
+            <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-history-toggle"></i> &nbsp; Latest</eu-button></a>
+            <a href="/news/"><eu-button type="subtle" align="start"><i class="ti ti-news"></i> &nbsp; News</eu-button></a>
+            <a href="/opinion/"><eu-button type="subtle" align="start"><i class="ti ti-bubble-text"></i> &nbsp; Opinions</eu-button></a>
+            <a href="/sports/"><eu-button type="subtle" align="start"><i class="ti ti-ball-volleyball"></i> &nbsp; Sports</eu-button></a>
+            <a href="/archive/"><eu-button type="subtle" align="start"><i class="ti ti-history"></i> &nbsp; Archive</eu-button></a>
         </section>
     </div>
 </dialog>
@@ -124,46 +118,6 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         padding: 0;
         height: 2.1em;
     }
-
-    #mainshi {
-
-        eu-button {
-            width: 100%;
-        }
-    }
-
-    #search-result-list {
-        display: flex;
-        flex-direction: column;
-    }
-
-    :global(.search-result) {
-        eu-button {
-            height: fit-content; 
-        }
-
-        eu-button::part(control) {
-            display: flex;
-            flex-direction: column;
-            align-items: start;
-            padding: var(--eu-space-3) var(--eu-space-4);   
-        }
-
-        strong {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-        }
-
-        .result-excerpt {
-            color: var(--eu-text-muted);
-
-            b {
-                color: var(--eu-text);
-            }
-        }
-    }
 </style>
 
 <script>
@@ -179,74 +133,15 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
 
     const clearBtn = document.getElementById("clear-sidesearch");
     const submitBtn = document.getElementById("submit-sidesearch");
-    const inputHost = document.getElementById("search-input");
-    const regularLinks = document.getElementById("regular-links");
-    const searchResults = document.getElementById("search-results");
-    const resultList = document.getElementById("search-result-list");
-    const noResults = document.getElementById("no-search-results");
+    const inputHost = document.getElementById("sidesearch-input");
 
-    if (!(inputHost instanceof HTMLElement) /* satisfy red squiggle bad bad angry */ || !clearBtn || !regularLinks || !searchResults || !resultList || !noResults) { // literally all just satisfying stupid idiot red squiggle
-        throw new Error("Article search elements are missing.");
-    }
-
-    const articles: SearchArticle[] = JSON.parse(searchResults.dataset.searchIndex ?? "[]");
-
-    const updateResults = (rawQuery: string) => {
-        const query = rawQuery.trim().toLowerCase();
-        const isSearching = query.length > 0;
-        searchResults.hidden = !isSearching;
-        regularLinks.hidden = isSearching;
-
-        if (!isSearching) {
-            resultList.replaceChildren();
-            noResults.hidden = true;
-            return;
-        }
-
-        const terms = query.split(/\s+/);
-        const matches = articles.filter((article) =>
-            terms.every((term) => article.metaText.includes(term) || article.bodyText.toLowerCase().includes(term))
-        );
-
-        resultList.replaceChildren();
-        noResults.hidden = matches.length > 0;
-
-        for (const article of matches) {
-            const link = document.createElement("a");
-            link.className = "search-result";
-            link.href = `/articles/${encodeURIComponent(article.slug)}/`;
-            const button = document.createElement("eu-button");
-            button.setAttribute("type", "subtle");
-            button.setAttribute("align", "start");
-
-            const title = document.createElement("strong");
-            title.textContent = article.title;
-
-            const subtitle = document.createElement("span");
-            subtitle.textContent = article.subtitle;
-
-            const excerpt = article.bodyText.toLowerCase().includes(query) && !article.metaText.includes(query) ? document.createElement("span") : false;
-            if (excerpt) {
-                excerpt.classList.add("result-excerpt");
-                const idx = article.bodyText.toLowerCase().indexOf(query);
-                const endidx = idx+query.length;
-                excerpt.innerHTML = `${idx<11?'':'...'}${article.bodyText.substring(idx<11?0:idx-10, idx)}<b>${article.bodyText.substring(idx, endidx)}</b>${article.bodyText.substring(endidx, endidx+10>article.bodyText.length?article.bodyText.length:endidx+10)}${endidx+10>article.bodyText.length?'':'...'}`;
-            }
-
-            button.append(title, subtitle, excerpt?excerpt:"");
-            link.appendChild(button);
-            resultList.append(link);
-        }
+    const goSearch = () => {
+        window.location.href = `/search/?q=${inputHost?.value}`;
     };
 
-    const runSearch = () => {
-        const searchInput = inputHost.shadowRoot?.querySelector<HTMLInputElement>("input");
-        updateResults(searchInput?.value ?? "");
-    };
-
-    inputHost.addEventListener("keydown", (e) => {
+    inputHost?.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
-            runSearch();
+            goSearch();
         }
     });
 
@@ -258,12 +153,10 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
 
     clearBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        const searchInput = inputHost.shadowRoot?.querySelector<HTMLInputElement>("input");
+        const searchInput = inputHost?.shadowRoot?.querySelector("input");
         if (!(searchInput instanceof HTMLInputElement)) {
             throw new Error("Article search input is unavailable.");
         }
         searchInput.value = "";
-        updateResults("");
-        searchInput.focus();
     });
 </script>

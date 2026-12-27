@@ -8,7 +8,7 @@ import Base from "@/layouts/Base.astro";
 
     <main>
         <header>
-            <eu-input type="search">
+            <eu-input type="search" id="search-input">
                 <eu-button type="subtle" icon id="clear-search" aria-label="Clear query" tooltip="Clear query"><i class="ti ti-x"></i></eu-button>
                 <eu-button type="subtle" icon id="submit-search" aria-label="Submit query" tooltip="Submit query (Enter)"><i class="ti ti-search"></i></eu-button>
             </eu-input>
@@ -66,7 +66,10 @@ import Base from "@/layouts/Base.astro";
         return `${prefix}${clean}${suffix}`;
     }
 
-    async function renderSearch(query) {
+    async function renderSearch() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get("q");
+
         if (query == null) {return}
         // @ts-ignore
         const pagefind = await import ("/pagefind/pagefind.js");
@@ -83,6 +86,8 @@ import Base from "@/layouts/Base.astro";
 
         const resultsContainer = document.getElementById("results");
 
+        resultsContainer.innerHTML = "";
+
         results.forEach((r) => {
             const resultElement = document.createElement("eu-card");
             resultElement.innerHTML = `
@@ -95,17 +100,41 @@ import Base from "@/layouts/Base.astro";
     }
 
     window.addEventListener("load", (e) => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const query = urlParams.get("q");
-        console.log(query);
-        renderSearch(query);
+        renderSearch();
     });
 
     const clearButton = document.getElementById("clear-search");
     const submitButton = document.getElementById("submit-search");
+    const searchInput = document.getElementById("search-input");
     
     [clearButton, submitButton].forEach(b=>b.addEventListener("mousedown", (e) => {
         e.preventDefault();
     }));
+
+    clearButton.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const internalInput = searchInput.shadowRoot?.querySelector("input");
+        if (!(internalInput instanceof HTMLInputElement)) {
+            throw new Error("Article search input is unavailable.");
+        }
+        internalInput.value = "";
+    });
+
+    submitButton.addEventListener("click", () => {
+        runSearch();
+    });
     
+    searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            runSearch();
+        }
+    });
+
+    function runSearch() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', searchInput.value);
+        window.history.pushState({}, '', url);
+
+        renderSearch();
+    }
 </script>
