@@ -36,11 +36,12 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         </header>
         <section id="mainshi">
             <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-home"></i> &nbsp; Home</eu-button></a>
-            <a href="/"><eu-button type="subtle" align="start"><i class="ti ti-history-toggle"></i> &nbsp; Latest</eu-button></a>
-            <a href="/news/"><eu-button type="subtle" align="start"><i class="ti ti-news"></i> &nbsp; News</eu-button></a>
-            <a href="/opinion/"><eu-button type="subtle" align="start"><i class="ti ti-bubble-text"></i> &nbsp; Opinions</eu-button></a>
-            <a href="/sports/"><eu-button type="subtle" align="start"><i class="ti ti-ball-volleyball"></i> &nbsp; Sports</eu-button></a>
-            <a href="/archive/"><eu-button type="subtle" align="start"><i class="ti ti-history"></i> &nbsp; Archive</eu-button></a>
+            <a href="/issues/21/"><eu-button type="subtle" align="start"><i class="ti ti-history-toggle"></i> &nbsp; Latest Issue</eu-button></a>
+            <a disabled href="/news/"><eu-button type="subtle" align="start"><i class="ti ti-news"></i> &nbsp; News</eu-button></a>
+            <a disabled href="/opinion/"><eu-button type="subtle" align="start"><i class="ti ti-bubble-text"></i> &nbsp; Opinion</eu-button></a>
+            <a disabled href="/feature/"><eu-button type="subtle" align="start"><i class="ti ti-notebook"></i> &nbsp; Feature</eu-button></a>
+            <a disabled href="/sports/"><eu-button type="subtle" align="start"><i class="ti ti-ball-volleyball"></i> &nbsp; Sports</eu-button></a>
+            <a disabled href="/archive/"><eu-button type="subtle" align="start"><i class="ti ti-history"></i> &nbsp; Archive</eu-button></a>
         </section>
     </div>
 </dialog>
@@ -84,6 +85,14 @@ const searchIndex = publishedArticles.map(({ data, body }) => ({
         display: flex;
         flex-direction: column;
         gap: var(--eu-space-5);
+
+        a {
+            width: 100%;
+
+            eu-button {
+                width: 100%;
+            }
+        }
     }
 
     header {
