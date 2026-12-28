@@ -1,6 +1,9 @@
 ---
 import Base from "@/layouts/Base.astro";
 import FullHeader from "@/components/FullHeader.astro";
+
+import yeah from "@/content/issues.json";
+const issues = yeah.issues;
 ---
 
 <Base title="The Dragon Post">
@@ -26,46 +29,17 @@ import FullHeader from "@/components/FullHeader.astro";
 		<section id="archive">
 			<small>Issues Archive</small>
 			<div id="archive-carousel">
-				<eu-card>
-					<h2>Issue #2026-20</h2>
-					<span>Sep/Oct 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-19</h2>
-					<span>Jun 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-18</h2>
-					<span>May 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-17</h2>
-					<span>Apr 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-16</h2>
-					<span>March 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-15</h2>
-					<span>Jan/Feb 2026</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-14</h2>
-					<span>Nov/Dec 2025</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
-				<eu-card>
-					<h2>Issue #2026-13</h2>
-					<span>Sep/Oct 2025</span>
-					<p>Nonfunctional, layout demo</p>
-				</eu-card>
+				{
+					Object.values(issues).slice(0,Object.values(issues).length-1).reverse().map((issue) => (
+						<a href={"/issues/"+issue.issueNumber}>
+							<eu-card>
+								<h2>{issue.title}</h2>
+								<span>Issue {issue.issueNumber}</span>
+								<p>{issue.summary}</p>
+							</eu-card>
+						</a>
+					))
+				}
 				<div class="carousel-view-more-container">
 					<span>&nbsp;</span>
 					<eu-button type="subtle" icon><i class="ti ti-chevron-right"></i></eu-button>
@@ -75,3 +49,68 @@ import FullHeader from "@/components/FullHeader.astro";
 		</section>
 	</main>
 </Base>
+
+<style>
+	#latest {
+		columns: 400px;
+		gap: var(--eu-space-4);
+
+		>div {
+			break-inside: avoid;
+			display: block;
+			margin-bottom: var(--eu-space-4);
+		}
+
+		#latestImg {
+			width: 100%;
+			height: 180px;
+			background-position: center;
+			background-size: cover;
+			background-image: url("../content/articles/no-ai-mural-in-dci-theatre/images/mural.png");
+		}
+	}
+
+	#archive {
+		display: flex;
+		flex-direction: column;
+		gap: var(--eu-space-6);
+
+		#archive-carousel {
+			display: flex;
+			gap: var(--eu-space-4);
+			overflow-x: scroll;
+			height: 200px;
+
+			eu-card {
+				width: 220px;
+				display: flex;
+				flex-shrink: 0;
+				height: 100%;
+				cursor: pointer;
+				transition: background var(--eu-transition) ease;
+
+				h2 {
+					margin: 0;
+				}
+
+				&:hover {
+					--eu-card-bg: light-dark(var(--eu-gray-200), var(--eu-gray-700));
+				}
+			}
+
+			.carousel-view-more-container {
+				flex-shrink: 0;
+				width: 100px;
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+				gap: var(--eu-space-4);
+				align-items: center;
+
+				eu-button {
+					--eu-btn-radius: var(--eu-radius-full);
+				}
+			}
+		}
+	}
+</style>

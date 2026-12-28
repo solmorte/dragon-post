@@ -1,18 +1,148 @@
 {
   "issues": {
+    "13": {
+      "title": "October Edition 2025",
+      "year": "2025",
+      "issueNumber": "13",
+      "published": true,
+      "publishDate": "",
+      "month": "Oct",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "14": {
+      "title": "December Edition 2025",
+      "year": "2025",
+      "issueNumber": "14",
+      "published": true,
+      "publishDate": "",
+      "month": "Dec",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "15": {
+      "title": "February Edition 2026",
+      "year": "2026",
+      "issueNumber": "15",
+      "published": true,
+      "publishDate": "",
+      "month": "Feb",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "16": {
+      "title": "March Edition 2026",
+      "year": "2026",
+      "issueNumber": "16",
+      "published": true,
+      "publishDate": "",
+      "month": "Mar",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "17": {
+      "title": "April Edition 2026",
+      "year": "2026",
+      "issueNumber": "17",
+      "published": true,
+      "publishDate": "",
+      "month": "Apr",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "18": {
+      "title": "May Edition 2026",
+      "year": "2026",
+      "issueNumber": "18",
+      "published": true,
+      "publishDate": "",
+      "month": "May",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "19": {
+      "title": "June Edition 2026",
+      "year": "2026",
+      "issueNumber": "19",
+      "published": true,
+      "publishDate": "",
+      "month": "Jun",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
+    "20": {
+      "title": "October Edition 2026",
+      "year": "2026",
+      "issueNumber": "20",
+      "published": true,
+      "publishDate": "",
+      "month": "Oct",
+      "summary":"A short summary of the issue's content or the articles contained within it.",
+      "articles": [
+        ["", ""],
+        ["", ""]
+      ]
+    },
     "21": {
       "title": "December Edition 2026",
-      "volume": "2026",
+      "year": "2026",
       "issueNumber": "21",
       "published": true,
       "publishDate": "2026-12-16",
+      "month": "Dec",
       "summary": "A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["no-ai-mural-in-dci-theatre", "\"NO AI\" Mural in Theatre"], 
-        ["how-ai-is-reshaping-daily-life-at-dci", "AI Use at DCI"],
-        ["interview-with-new-principal-vivas", "Interview With New Principal"],
-        ["are-flock-cameras-really-making-dc-safer", "Flock Cameras in D.C."],
-        ["what-is-your-spotify-going-to-look-like-2026", "Spotify Wrapped"]
+        {
+          "slug": "no-ai-mural-in-dci-theatre",
+          "display": "\"NO AI\" Mural in DCI Theatre",
+          "category": "News",
+          "featured": true
+        },
+        {
+          "slug": "how-ai-is-reshaping-daily-life-at-dci",
+          "display": "BEYOND THE SCREEN: How AI is Reshaping Daily Life at DCI",
+          "category": "News",
+          "featured": false
+        },
+        {
+          "slug": "interview-with-new-principal-vivas",
+          "display": "Interview With New Principal",
+          "category": "Interview",
+          "featured": false
+        },
+        {
+          "slug": "are-flock-cameras-really-making-dc-safer",
+          "display": "Are Flock Cameras Really Making D.C. Safer?",
+          "category": "Opinion",
+          "featured": false
+        },
+        {
+          "slug": "what-is-your-spotify-going-to-look-like-2026",
+          "display": "What is your Spotify going to look like?",
+          "category": "Feature",
+          "featured": false
+        }
       ]
     }
   }
