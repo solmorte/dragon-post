@@ -1,6 +1,6 @@
 const themeControls = document.querySelectorAll("eu-segmented-control.theme-control");
 const savedTheme = localStorage.getItem("theme");
-const theme = savedTheme === "dark" ? "dark" : "light";
+const theme = savedTheme === "light" ? "light" : "dark";
 
 document.documentElement.dataset.theme = theme;
 
