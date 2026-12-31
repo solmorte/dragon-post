@@ -2,6 +2,7 @@
 issue: "21"
 slug: "interview-with-new-principal-vivas"
 title: "Interview With New Principal"
+short: "Interview with New Principal"
 subtitle: ""
 authors: 
 - Madeline Karrer

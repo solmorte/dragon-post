@@ -27,14 +27,14 @@ const { issue } = Astro.props;
                     <p>{issue.summary}</p>
                 </div>
                 <div>
-                    <a href=`../${issue.issueNumber}.pdf`><eu-button type="secondary">PDF Edition <i class="ti ti-external-link"></i></eu-button></a>
+                    <a href=`/issues/${issue.issueNumber}.pdf`><eu-button type="secondary">PDF Edition <i class="ti ti-external-link"></i></eu-button></a>
                 </div>
             </header>
             <eu-divider style="--eu-dv-length: 90%"></eu-divider>
             
             <ul>
-                {issue.articles.map((data) => (
-                    <li><a href={`/articles/${data[0]}/`}>{data[1]}</a></li>
+                {issue.articles.map((data: any) => (
+                    <li><a href={`/articles/${data.slug}/`}>{data.display}</a></li>
                 ))}
             </ul>
         </article>

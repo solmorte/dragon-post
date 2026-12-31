@@ -2,6 +2,7 @@
 issue: "21"
 slug: "movie-recs-of-the-month-dec-2026"
 title: "Movie Recs of the Month"
+short: "Movie Recs"
 subtitle: "Month: November/December"
 authors: 
 - Madeline Karrer

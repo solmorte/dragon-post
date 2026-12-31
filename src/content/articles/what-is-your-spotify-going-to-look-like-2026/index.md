@@ -2,6 +2,7 @@
 issue: "21"
 slug: "what-is-your-spotify-going-to-look-like-2026"
 title: "What is your Spotify going to look like?"
+short: "Spotify Wrapped"
 subtitle: ""
 authors: 
 - Nyankwe Shahyd

@@ -9,8 +9,56 @@
       "month": "Oct",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "trump-and-epstein-statue-downtown-political-artwork-in-dc",
+          "display": "Trump Epstein Statue",
+          "featured": false
+        },
+        {
+          "slug": "government-shutdown-in-dc",
+          "display": "Government Shutdown",
+          "featured": false
+        },
+        {
+          "slug": "mysterious-federal-agents-in-secretive-clothing-show-up-around-dc",
+          "display": "Federal Agents",
+          "featured": false
+        },
+        {
+          "slug": "dc-public-transportation-issues-affect-residents",
+          "display": "Public Transportation",
+          "featured": false
+        },
+        {
+          "slug": "yondr-pouches-at-dci",
+          "display": "Yondr Pouches",
+          "featured": false
+        },
+        {
+          "slug": "florida-man-steals-100k-worth-of-bacon",
+          "display": "Florida Man Bacon",
+          "featured": false
+        },
+        {
+          "slug": "florida-man-hides-in-chest-to-avoid-the-police",
+          "display": "Florida Man Hides",
+          "featured": false
+        },
+        {
+          "slug": "dc-united-looks-to-the-future-after-disappointing-last-place-season",
+          "display": "D.C. United",
+          "featured": false
+        },
+        {
+          "slug": "spanish-and-french-exchange-students-come-to-dci",
+          "display": "Exchange Students",
+          "featured": false
+        },
+        {
+          "slug": "why-do-relationships-at-this-school-only-last-four-months",
+          "display": "Brief Relationships at DCI",
+          "featured": false
+        }
       ]
     },
     "14": {
@@ -22,8 +70,46 @@
       "month": "Dec",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "rip-to-the-white-house-east-wing",
+          "display": "East Wing",
+          "featured": false
+        },
+        {
+          "slug": "protests-in-the-uk",
+          "display": "UK Protests",
+          "featured": false
+        },
+        {
+          "slug": "dci-ai-video-shocks-instagram-followers",
+          "display": "DCI AI Video",
+          "featured": false
+        },
+        {
+          "slug": "theater-play-alice-by-heart",
+          "display": "Theater Play",
+          "featured": false
+        },
+        {
+          "slug": "ai-impact-on-water-and-energy-use",
+          "display": "AI's Impact",
+          "featured": false
+        },
+        {
+          "slug": "is-the-use-of-ai-in-schools-ethical",
+          "display": "Ethics of AI in School",
+          "featured": false
+        },
+        {
+          "slug": "youtube-is-blocked",
+          "display": "YouTube is Blocked",
+          "featured": false
+        },
+        {
+          "slug": "climate-news-november-december-2025",
+          "display": "Climate News",
+          "featured": false
+        }
       ]
     },
     "15": {
@@ -35,8 +121,61 @@
       "month": "Feb",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "red-white-and-greenland",
+          "display": "Red, White, and Greenland",
+          "featured": false
+        },
+        {
+          "slug": "passengers-laptop-falls-in-cargo-hold-causing-flight-to-divert",
+          "display": "United Airlines Plane Diverts",
+          "featured": false
+        },
+        {
+          "slug": "game-column-imposter",
+          "display": "Imposter",
+          "featured": false
+        },
+        {
+          "slug": "and-so-starts-the-third-quarter-slog",
+          "display": "Third Quarter Begins",
+          "featured": false
+        },
+        {
+          "slug": "large-split-in-critic-and-fan-reviews-in-fnaf-2",
+          "display": "FNAF 2: Critics vs. Fans",
+          "featured": false
+        },
+        {
+          "slug": "whole-foods-hot-bar-hidden-gem-or-worthless-flop",
+          "display": "Whole Foods Review",
+          "featured": false
+        },
+        {
+          "slug": "openai-might-take-over-pinterest-soon",
+          "display": "OpenAI and Pinterest",
+          "featured": false
+        },
+        {
+          "slug": "top-five-dmv-boys-soccer-clubs",
+          "display": "Boys DMV Soccer Clubs",
+          "featured": false
+        },
+        {
+          "slug": "dci-art-showcase",
+          "display": "DCI's Art Showcase",
+          "featured": false
+        },
+        {
+          "slug": "bald-eagle-sighting-at-dci",
+          "display": "Bald Eagle Sighting",
+          "featured": false
+        },
+        {
+          "slug": "climate-news-january",
+          "display": "Climate News: January",
+          "featured": false
+        }
       ]
     },
     "16": {
@@ -48,8 +187,46 @@
       "month": "Mar",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "yondr-pouch-checks-good-or-bad",
+          "display": "Yondr Pouch Checks",
+          "featured": false
+        },
+        {
+          "slug": "monks-walk-across-america",
+          "display": "Monks Walk Across America",
+          "featured": false
+        },
+        {
+          "slug": "anti-fascist-walkout-at-dci",
+          "display": "DCI Anti-Fascist Walkout",
+          "featured": false
+        },
+        {
+          "slug": "book-recs-march-2026",
+          "display": "March Book Recs",
+          "featured": false
+        },
+        {
+          "slug": "snow-days-retrospective-did-the-city-fail-or-was-it-just-too-much-snow",
+          "display": "Snow Day(s) Retrospective",
+          "featured": false
+        },
+        {
+          "slug": "midterm-exams-of-the-year-begin-2026",
+          "display": "Midterm Exams",
+          "featured": false
+        },
+        {
+          "slug": "washington-post-lays-off-30-percent-of-its-staff",
+          "display": "Washington Post Layoffs",
+          "featured": false
+        },
+        {
+          "slug": "judge-gives-order-to-limit-tear-gas-use-on-protesters-outside-ice-building",
+          "display": "Judge Limits Tear Gas",
+          "featured": false
+        }
       ]
     },
     "17": {
@@ -61,8 +238,36 @@
       "month": "Apr",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "stinky-or-fresh-newly-painted-pillars-create-a-divide",
+          "display": "Painted Pillars",
+          "featured": false
+        },
+        {
+          "slug": "game-column-minesweeper",
+          "display": "Minesweeper",
+          "featured": false
+        },
+        {
+          "slug": "upcoming-record-store-day-april-18-what-it-means-and-where-to-go",
+          "display": "Record Store Day",
+          "featured": false
+        },
+        {
+          "slug": "installation-of-first-female-archbishop-of-canterbury",
+          "display": "First Female Archbishop",
+          "featured": false
+        },
+        {
+          "slug": "american-israeli-airstrikes-hit-iran",
+          "display": "American-Israeli War in Iran",
+          "featured": false
+        },
+        {
+          "slug": "book-recs-april-2026",
+          "display": "Book Recs",
+          "featured": false
+        }
       ]
     },
     "18": {
@@ -74,8 +279,26 @@
       "month": "May",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "trump-approval-rating-is-dropping",
+          "display": "Trump's Approval is Down",
+          "featured": false
+        },
+        {
+          "slug": "ancient-chinese-proverbs-and-modern-world",
+          "display": "Chinese Provers",
+          "featured": false
+        },
+        {
+          "slug": "book-recs-may-2026",
+          "display": "Book Recs",
+          "featured": false
+        },                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+        {
+          "slug": "language-section-french-bakeries",
+          "display": "French Bakeries",
+          "featured": false
+        }
       ]
     },
     "19": {
@@ -87,8 +310,36 @@
       "month": "Jun",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "national-geographic-museum-of-exploration-set-to-reopen-june-26",
+          "display": "NatGeo Museum",
+          "featured": false
+        },
+        {
+          "slug": "the-fight-for-dc-statehood",
+          "display": "DC Statehood",
+          "featured": false
+        },
+        {
+          "slug": "neymar-in-the-world-cup",
+          "display": "Neymar is in World Cup",
+          "featured": false
+        },
+        {
+          "slug": "climate-news-of-the-month-may-26",
+          "display": "Climate News: May",
+          "featured": false
+        },
+        {
+          "slug": "book-recs-june-2026",
+          "display": "Book Recs of the Month",
+          "featured": false
+        },
+        {
+          "slug": "chinamaxxing",
+          "display": "Chinamaxxing",
+          "featured": false
+        }
       ]
     },
     "20": {
@@ -100,8 +351,16 @@
       "month": "Oct",
       "summary":"A short summary of the issue's content or the articles contained within it.",
       "articles": [
-        ["", ""],
-        ["", ""]
+        {
+          "slug": "",
+          "display": "",
+          "featured": false
+        },
+        {
+          "slug": "",
+          "display": "",
+          "featured": false
+        }
       ]
     },
     "21": {
@@ -115,32 +374,32 @@
       "articles": [
         {
           "slug": "no-ai-mural-in-dci-theatre",
-          "display": "\"NO AI\" Mural in DCI Theatre",
-          "category": "News",
+          "display": "\"NO AI\" Mural in Theatre",
           "featured": true
         },
         {
           "slug": "how-ai-is-reshaping-daily-life-at-dci",
-          "display": "BEYOND THE SCREEN: How AI is Reshaping Daily Life at DCI",
-          "category": "News",
+          "display": "AI Use at DCI",
           "featured": false
         },
         {
           "slug": "interview-with-new-principal-vivas",
           "display": "Interview With New Principal",
-          "category": "Interview",
           "featured": false
         },
         {
           "slug": "are-flock-cameras-really-making-dc-safer",
-          "display": "Are Flock Cameras Really Making D.C. Safer?",
-          "category": "Opinion",
+          "display": "Flock Cameras in D.C.",
           "featured": false
         },
         {
           "slug": "what-is-your-spotify-going-to-look-like-2026",
-          "display": "What is your Spotify going to look like?",
-          "category": "Feature",
+          "display": "Spotify Wrapped",
+          "featured": false
+        },
+        {
+          "slug": "movie-recs-dec-2026",
+          "display": "Movie Recs",
           "featured": false
         }
       ]

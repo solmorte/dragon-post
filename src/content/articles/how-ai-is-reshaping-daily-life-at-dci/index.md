@@ -2,7 +2,7 @@
 issue: "21"
 slug: "how-ai-is-reshaping-daily-life-at-dci"
 title: "BEYOND THE SCREEN: How AI is Reshaping Daily Life at DCI"
-subtitle: ""
+subtitle: "AI Use at DCI"
 authors: 
 - Erick Gonzalez
 - Diego Diaz-Merino

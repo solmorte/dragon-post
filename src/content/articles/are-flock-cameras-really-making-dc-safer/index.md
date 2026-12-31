@@ -2,6 +2,7 @@
 issue: "21"
 slug: "are-flock-cameras-really-making-dc-safer"
 title: "Are Flock Cameras Really Making D.C. Safer?"
+short: "Flock Cameras in D.C."
 subtitle: ""
 authors: 
 - Sonia Erikson
