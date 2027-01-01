@@ -43,11 +43,11 @@ const { Content } = await render(article);
                 <div class="article-body">
                     <Content />
                 </div>
-                <section id="related" data-pagefind-ignore>
+                <section id="related" data-pagefind-ignore hidden={articles.filter((entry) => (entry.data.slug !== article.data.slug && entry.data.issue === article.data.issue)).length == 0}>
                     <p><small>related</small></p>
                     <div class="cards">
                         {articles
-                            .filter((entry) => entry.data.slug !== article.data.slug)
+                            .filter((entry) => (entry.data.slug !== article.data.slug && entry.data.issue === article.data.issue))
                             .map((relatedArticle) => (
                                 <a href={`/articles/${relatedArticle.data.slug}/`}>
                                     <eu-card>
@@ -84,6 +84,8 @@ const { Content } = await render(article);
     .article-body {
         :global(img) {
             max-height: 20rem;
+            max-width: 100%;
+            height: auto;
             width: auto;
             display: block;
             margin: 0 auto;
