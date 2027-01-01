@@ -23,6 +23,8 @@ const articles = await getCollection(
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+
+const related = articles.filter((entry) => (entry.data.slug !== article.data.slug && entry.data.issue === article.data.issue));
 ---
 
 <Base title={`${article.data.title} | Dragon Post`}>
@@ -43,11 +45,11 @@ const { Content } = await render(article);
                 <div class="article-body">
                     <Content />
                 </div>
-                <section id="related" data-pagefind-ignore hidden={articles.filter((entry) => (entry.data.slug !== article.data.slug && entry.data.issue === article.data.issue)).length == 0}>
+                {related.length > 0 && (
+                <section id="related" data-pagefind-ignore>
                     <p><small>related</small></p>
                     <div class="cards">
-                        {articles
-                            .filter((entry) => (entry.data.slug !== article.data.slug && entry.data.issue === article.data.issue))
+                        {related
                             .map((relatedArticle) => (
                                 <a href={`/articles/${relatedArticle.data.slug}/`}>
                                     <eu-card>
@@ -59,6 +61,7 @@ const { Content } = await render(article);
                         }
                     </div>
                 </section>
+                )}
             </div>
         </article>
     </main>
