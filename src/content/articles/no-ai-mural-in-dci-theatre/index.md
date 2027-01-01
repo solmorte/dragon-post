@@ -2,7 +2,8 @@
 issue: "21"
 slug: "no-ai-mural-in-dci-theatre"
 title: "\"NO AI\" Mural in DCI Theatre"
-subtitle: "\"NO AI\" Mural in Theatre"
+short: "\"NO AI\" Mural in Theatre"
+subtitle: ""
 authors: 
 - Madeline Karrer
 - Abe Rodberg

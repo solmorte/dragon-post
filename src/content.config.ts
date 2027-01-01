@@ -8,11 +8,12 @@ const articles = defineCollection({
         issue: z.string(),
         title: z.string(),
         slug: z.string(),
+        short: z.string(),
         subtitle: z.string(),
         authors: z.array(z.string()),
         category: z.string(),
         published: z.boolean().default(false),
-        publishDate: z.coerce.date()
+        publishDate: z.string()
     }),
 });
 
